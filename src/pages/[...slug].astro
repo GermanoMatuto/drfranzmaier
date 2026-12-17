@@ -1,4 +1,5 @@
 ---
+import WhatsApp from '../components/WhatsApp.astro'
 import Location from '../components/Location.astro'
 import {ScrollProgress} from '../components/ScrollProgress'
 export function getStaticPaths(){
@@ -6,7 +7,9 @@ export function getStaticPaths(){
  return Object.entries(pages).map(([file,html])=>({params:{slug:file.slice(11,-5)==='index'?undefined:file.slice(11,-5)},props:{html}}))
 }
 const [head,body]=Astro.props.html.split('</head>')
-const main=body.split('<body>')[1].split('</body>')[0]
+const message = 'Olá! Vim pelo site do Dr. Franz Maier e gostaria de saber quais horários estão disponíveis para uma consulta.'
+const whatsapp = 'https://wa.me/5535997542383?text=' + encodeURIComponent(message)
+const main=body.replaceAll('href="https://wa.me/5535997542383"', 'href="'+whatsapp+'"').split('<body>')[1].split('</body>')[0]
 const marker='<div class="contact-grid">'
 const at=main.indexOf(marker)
 const split=at<0?main.length:main.indexOf('</section>',at)
@@ -16,4 +19,4 @@ const split=at<0?main.length:main.indexOf('</section>',at)
 .reading-progress{position:fixed;inset:0 0 auto;height:3px;transform-origin:left;background:linear-gradient(90deg,#c69245,#ffe5a1);z-index:100}
 @media(prefers-reduced-motion:reduce){.reading-progress{display:none}}
 </style></head>
-<body><ScrollProgress client:idle/><Fragment set:html={main.slice(0,split)}/>{at>=0 && <Location/>}<Fragment set:html={main.slice(split)}/><script>import "../tech.js"</script></body></html>
+<body><ScrollProgress client:idle/><Fragment set:html={main.slice(0,split)}/>{at>=0 && <Location/>}<Fragment set:html={main.slice(split)}/><WhatsApp href={whatsapp}/><script>import "../tech.js"</script></body></html>

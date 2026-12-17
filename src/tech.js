@@ -33,6 +33,7 @@ import {gsap} from 'gsap';
       dot.style.setProperty('--progress', '0');
     });
     const data = techs[keys[active]];
+    carousel.querySelector('#treatment-title').textContent = data.title;
     carousel.querySelector('#treatment-description').textContent = data.description;
     carousel.querySelector('#treatment-source').href = '/procedimentos/' + data.link + '.html';
     if (announce) carousel.querySelector('.treatment-status').textContent = data.title;
