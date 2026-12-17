@@ -23,13 +23,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;li
 @media(max-width:760px){.hero .headline{font-size:clamp(38px,10.4vw,52px);line-height:1.08;margin-bottom:18px}}
 
 .guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px;margin-top:24px}.guides a{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid #bdcfd6;font-size:19px}.guides span{color:#426e82}.guide{max-width:680px;font-size:18px;line-height:1.65}.section .guide h2{font-size:28px;letter-spacing:-.7px;margin:36px 0 12px}.guide p{margin-bottom:16px}
-
-.reviews{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;background:#002035;color:white;scroll-margin-top:64px}
-.reviews .eyebrow,.review-score span:first-of-type{color:#efc988;letter-spacing:2px}
-.reviews h2 span,.reviews small{color:#bed2db}
-.review-score{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:28px 0 4px;font-size:16px}
-.review-score strong{font-size:28px;font-weight:500}
-.review-quotes blockquote{margin:0;padding:25px 0;border-top:1px solid #ffffff40;font-size:clamp(20px,1.8vw,29px);line-height:1.38;letter-spacing:-.02em}
-.review-quotes a{display:inline-flex;gap:14px;padding:12px 0;border-bottom:1px solid #d4a65e;color:#efc988}
-@media(max-width:820px){.reviews{grid-template-columns:1fr;gap:30px}}
 @media(min-width:900px) and (max-width:1120px){.apple-nav nav{gap:12px}.apple-nav nav a,.apple-nav nav button{font-size:12px}.apple-nav{gap:12px;padding-inline:3%}}
+
+.reviews{background:#eff1f3;color:#002035;text-align:center;padding:clamp(52px,6vw,90px) 4%;scroll-margin-top:64px}
+.reviews h2{font-size:clamp(27px,3vw,42px);font-weight:500;letter-spacing:-.04em;margin:0;line-height:1.15;text-wrap:balance}
+.reviews h2:after{content:"";display:block;margin:20px auto 30px;width:112px;border-block:1px solid #c6964a;height:4px}
+.r-wrap{position:relative;max-width:920px;margin:auto}
+.r-list{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:16px}
+.r-list article{flex:1 0 calc(50% - 10px);box-sizing:border-box;scroll-snap-align:center;background:white;border-radius:15px;box-shadow:0 4px 14px #00203514;padding:26px;text-align:left;display:flex;flex-direction:column;align-items:flex-start}
+.r-head{display:flex;align-items:center;gap:12px;width:100%;font-size:16px;line-height:1.25}
+.r-icon{background:#002035;color:#efc988;border-radius:50%;width:42px;height:42px;flex:none;text-align:center;font:44px/60px Georgia}
+.r-list article+article .r-icon{background:#426e82;color:white}
+.r-google{margin-left:auto;font-size:14px;color:#526673;font-weight:600}
+.r-stars{color:#ffb400;font-size:21px;letter-spacing:1px;margin:14px 0 6px}
+.r-list blockquote{font-size:17px;line-height:1.5;margin:0 0 14px;color:#203544}
+.r-list a{margin-top:auto;color:#42677a;font-size:14px;padding:12px 0}
+.r-more{display:inline-block;padding:12px 0;font-weight:500}.reviews small{display:block;color:#526673}
+.r-wrap button{display:none}
+@media(max-width:760px){.r-list article{flex-basis:100%;padding:24px}.r-wrap button{position:absolute;display:grid;place-items:center;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:white;border:1px solid #dce1e5;color:#002035;font:28px/1 Arial;cursor:pointer;z-index:1}.r-wrap button:first-child{left:-6px}.r-wrap button:last-child{right:-6px}.r-wrap button:disabled{visibility:hidden}.r-head{flex-wrap:wrap;gap:8px}.r-head strong{flex:1;min-width:100px}}
