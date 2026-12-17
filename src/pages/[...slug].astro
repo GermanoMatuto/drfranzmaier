@@ -10,7 +10,7 @@ const [head,body]=Astro.props.html.split('</head>')
 const message = 'Olá! Vim pelo site do Dr. Franz Maier e gostaria de saber quais horários estão disponíveis para uma consulta.'
 const whatsapp = 'https://wa.me/5535997542383?text=' + encodeURIComponent(message)
 const main=body.replaceAll('href="https://wa.me/5535997542383"', 'href="'+whatsapp+'"').split('<body>')[1].split('</body>')[0]
-  .replace('</footer>', '<small class="agency-credit">Desenvolvido por <strong>Germany Agencia</strong></small></footer>')
+  .replace('</footer>', '<small class="agency-credit">Desenvolvido por <strong>Germany Agência</strong></small></footer>')
 const marker='<div class="contact-grid">'
 const at=main.indexOf(marker)
 const split=at<0?main.length:main.indexOf('</section>',at)
