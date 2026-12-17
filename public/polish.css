@@ -28,16 +28,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;li
 .reviews{background:#eff1f3;color:#002035;text-align:center;padding:clamp(52px,6vw,90px) 4%;scroll-margin-top:64px}
 .reviews h2{font-size:clamp(27px,3vw,42px);font-weight:500;letter-spacing:-.04em;margin:0;line-height:1.15;text-wrap:balance}
 .reviews h2:after{content:"";display:block;margin:20px auto 30px;width:112px;border-block:1px solid #c6964a;height:4px}
-.r-wrap{position:relative;max-width:920px;margin:auto}
-.r-list{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:16px}
-.r-list article{flex:1 0 calc(50% - 10px);box-sizing:border-box;scroll-snap-align:center;background:white;border-radius:15px;box-shadow:0 4px 14px #00203514;padding:26px;text-align:left;display:flex;flex-direction:column;align-items:flex-start}
-.r-head{display:flex;align-items:center;gap:12px;width:100%;font-size:16px;line-height:1.25}
-.r-icon{background:#002035;color:#efc988;border-radius:50%;width:42px;height:42px;flex:none;text-align:center;font:44px/60px Georgia}
-.r-list article+article .r-icon{background:#426e82;color:white}
-.r-google{margin-left:auto;font-size:14px;color:#526673;font-weight:600}
-.r-stars{color:#ffb400;font-size:21px;letter-spacing:1px;margin:14px 0 6px}
-.r-list blockquote{font-size:17px;line-height:1.5;margin:0 0 14px;color:#203544}
+
+.r-wrap{position:relative;margin:auto;max-width:1080px}
+.r-list{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:15px 0;scroll-padding:0}
+.r-list article{flex:0 0 calc((100% - 32px)/3);box-sizing:border-box;scroll-snap-align:start;background:white;border-radius:14px;box-shadow:0 4px 13px #00203517;padding:22px;text-align:left;display:flex;flex-direction:column;align-items:flex-start}
+.r-head{display:flex;align-items:center;gap:10px;width:100%;font-size:15px;line-height:1.25}
+.r-icon,.r-profile .r-head img:first-child{background:#002035;color:#efc988;border-radius:50%;width:42px;height:42px;object-fit:cover;object-position:center 18%;flex:none;text-align:center;font:44px/60px Georgia}
+.r-list article:nth-of-type(2) .r-icon{background:#426e82;color:white}
+.r-google{margin-left:auto;flex:none}.r-stars{color:#ffb400;font-size:21px;letter-spacing:1px;margin:10px 0 6px}
+.r-list blockquote,.r-list p{font-size:16px;line-height:1.48;margin:0 0 12px;color:#203544}
 .r-list a{margin-top:auto;color:#42677a;font-size:14px;padding:12px 0}
-.r-more{display:inline-block;padding:12px 0;font-weight:500}.reviews small{display:block;color:#526673}
-.r-wrap button{display:none}
-@media(max-width:760px){.r-list article{flex-basis:100%;padding:24px}.r-wrap button{position:absolute;display:grid;place-items:center;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:white;border:1px solid #dce1e5;color:#002035;font:28px/1 Arial;cursor:pointer;z-index:1}.r-wrap button:first-child{left:-6px}.r-wrap button:last-child{right:-6px}.r-wrap button:disabled{visibility:hidden}.r-head{flex-wrap:wrap;gap:8px}.r-head strong{flex:1;min-width:100px}}
+.reviews small{display:block;color:#526673;margin-top:10px}
+.r-wrap button{position:absolute;display:grid;place-items:center;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:white;border:1px solid #dce1e5;color:#002035;font:28px/1 Arial;cursor:pointer;z-index:1;box-shadow:0 2px 6px #00203512}
+.r-wrap button:hover{background:#002035;color:white}
+.r-wrap button:first-child{left:-25px}.r-wrap button:last-child{right:-25px}
+@media(max-width:1000px){.r-list article{flex-basis:calc(50% - 8px)}}
+@media(max-width:680px){.reviews{padding-inline:7%}.r-list article{flex-basis:100%;padding:24px}.r-head{gap:8px}.r-head strong{flex:1}.r-wrap button:first-child{left:-21px}.r-wrap button:last-child{right:-21px}}

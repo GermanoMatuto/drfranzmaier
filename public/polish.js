@@ -9,7 +9,24 @@
  const list=document.querySelector('.r-list');
  if(!list)return;
  const [prev,next]=list.parentElement.querySelectorAll('button');
- function update(){prev.disabled=list.scrollLeft<2;next.disabled=list.scrollLeft+list.clientWidth>=list.scrollWidth-2}
- for(const button of [prev,next])button.onclick=()=>list.scrollTo({left:button===prev?0:list.scrollWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
- list.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(list);update();
+ function move(direction){
+  const cards=Array.from(list.children);
+  const step=cards[1].offsetLeft-cards[0].offsetLeft;
+  const max=list.scrollWidth-list.clientWidth;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(max>1){
+   const target=list.scrollLeft+direction*step;
+   list.scrollTo({left:target>max+2?0:target< -2?max:target,behavior:reduced?'instant':'smooth'});
+   return;
+  }
+  const before=cards.map(c=>c.getBoundingClientRect().left);
+  if(direction>0)list.append(cards[0]);else list.prepend(cards.at(-1));
+  if(!reduced)cards.forEach((card,i)=>{
+   const dx=before[i]-card.getBoundingClientRect().left;
+   const wrap=Math.abs(dx)>step*1.5;
+   card.animate([{transform:'translateX('+(wrap?direction*step:dx)+'px)'},{transform:'translateX(0)'}],{duration:400,easing:'cubic-bezier(.22,1,.36,1)'});
+  });
+ }
+ prev.onclick=()=>move(-1);next.onclick=()=>move(1);
+ list.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}});
 })();
