@@ -150,5 +150,8 @@
       "destination": "/procedimentos/cuidado-no-esporte.html",
       "statusCode": 301
     }
-  ]
+  ],
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
 }
