@@ -1,6 +1,21 @@
 {
   "redirects": [
     {
+      "source": "/metform-form/new-form-1677455627/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/elementor-346/nossos-procedimentos/tratamento-regenerativo/",
+      "destination": "/procedimentos.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/elementor-346/nossos-procedimentos/intervencoes-cirurgicas/",
+      "destination": "/procedimentos.html",
+      "statusCode": 301
+    },
+    {
       "source": "/contato/",
       "destination": "/contato.html",
       "statusCode": 301
