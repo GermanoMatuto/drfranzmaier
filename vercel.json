@@ -1,8 +1,18 @@
 {
   "redirects": [
     {
+      "source": "/contato/",
+      "destination": "/contato.html",
+      "statusCode": 301
+    },
+    {
       "source": "/contato",
       "destination": "/contato.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/politica-de-cookies-br/",
+      "destination": "/cookies.html",
       "statusCode": 301
     },
     {
@@ -11,8 +21,18 @@
       "statusCode": 301
     },
     {
+      "source": "/links-dr-franz-maier/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
       "source": "/links-dr-franz-maier",
       "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/elementor-346/nossos-procedimentos/",
+      "destination": "/procedimentos.html",
       "statusCode": 301
     },
     {
@@ -21,8 +41,18 @@
       "statusCode": 301
     },
     {
+      "source": "/elementor-346/nossos-procedimentos/biopedancia/",
+      "destination": "/procedimentos/bioimpedancia.html",
+      "statusCode": 301
+    },
+    {
       "source": "/elementor-346/nossos-procedimentos/biopedancia",
       "destination": "/procedimentos/bioimpedancia.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/elementor-346/nossos-procedimentos/infiltracoes-de-ortobiologicos-guiados-por-ultrassom/",
+      "destination": "/procedimentos/infiltracoes.html",
       "statusCode": 301
     },
     {
@@ -31,8 +61,18 @@
       "statusCode": 301
     },
     {
+      "source": "/elementor-346/nossos-procedimentos/magnetoterapia/",
+      "destination": "/procedimentos/magnetoterapia.html",
+      "statusCode": 301
+    },
+    {
       "source": "/elementor-346/nossos-procedimentos/magnetoterapia",
       "destination": "/procedimentos/magnetoterapia.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/elementor-346/nossos-procedimentos/medicina-esportiva-e-nutrologia/",
+      "destination": "/procedimentos/cuidado-no-esporte.html",
       "statusCode": 301
     },
     {
@@ -41,8 +81,18 @@
       "statusCode": 301
     },
     {
+      "source": "/elementor-346/nossos-procedimentos/terapia-por-ondas-de-choque/",
+      "destination": "/procedimentos/ondas-de-choque.html",
+      "statusCode": 301
+    },
+    {
       "source": "/elementor-346/nossos-procedimentos/terapia-por-ondas-de-choque",
       "destination": "/procedimentos/ondas-de-choque.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/elementor-346/nossos-procedimentos/terapias-injetaveis/",
+      "destination": "/procedimentos/injetaveis.html",
       "statusCode": 301
     },
     {
@@ -51,8 +101,18 @@
       "statusCode": 301
     },
     {
+      "source": "/elementor-346/nossos-procedimentos/termografica/",
+      "destination": "/procedimentos/termografia.html",
+      "statusCode": 301
+    },
+    {
       "source": "/elementor-346/nossos-procedimentos/termografica",
       "destination": "/procedimentos/termografia.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/elementor-346/nossos-procedimentos/tratamento-intervencionista-da-dor/",
+      "destination": "/procedimentos/intervencao-em-dor.html",
       "statusCode": 301
     },
     {
