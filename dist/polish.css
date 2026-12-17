@@ -75,3 +75,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;li
 .education-grid .exam-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% center;margin:0;transform:scale(1.36);transform-origin:46% 43%;filter:brightness(1.13) saturate(.82) sepia(.12)}
 
 .education-grid .exam-portrait.assessment img{transform:scale(2.4);transform-origin:58% 37%;object-position:center top;filter:none}
+
+a[data-lift]:where(:not(.button,.procedure-card,.text-link)){display:inline-block}
+a[data-lift]{cursor:pointer;text-underline-offset:.24em}
+a[data-lift]:not(.button,.procedure-card){text-decoration-line:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+a[data-lift]:is(:hover,:focus-visible){text-decoration-color:currentColor}
+a[data-lift]:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+a[data-lift]:active{opacity:.78}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes link-lift{0%{translate:0 0}45%{translate:0 -4px}75%{translate:0 -1px}100%{translate:0 -2px}}
+  a[data-lift]:not(.procedure-card):is(:focus-visible,:active){animation:link-lift .32s ease-out both}
+  a[data-lift]:not(.procedure-card):hover{animation:link-lift .32s ease-out both}
+}
+@media(prefers-reduced-motion:reduce){a[data-lift]:hover{transform:none}}
