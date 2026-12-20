@@ -87,3 +87,9 @@ a[data-lift]:active{opacity:.78}
   a[data-lift]:not(.procedure-card):hover{animation:link-lift .32s ease-out both}
 }
 @media(prefers-reduced-motion:reduce){a[data-lift]:hover{transform:none}}
+
+.knee-research{width:86%;max-width:860px;margin:auto;border-top:1px solid #ffffff38;padding:clamp(32px,5vw,64px) 0 clamp(48px,6vw,88px);color:white}
+.knee-research .eyebrow,.knee-research a{color:#efd199}
+.knee-research h3{font-size:clamp(28px,3.3vw,44px);line-height:1.12;letter-spacing:-.04em;margin:18px 0 24px;max-width:27ch;text-wrap:balance}
+.knee-research p:not(.eyebrow){color:#d3e4ec;line-height:1.65;font-size:clamp(16px,1.4vw,18px);margin:0 0 16px}
+.knee-research summary{cursor:pointer;padding:14px 0;font-size:17px;font-weight:500}

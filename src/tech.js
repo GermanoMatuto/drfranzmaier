@@ -6,6 +6,11 @@ import {gsap} from 'gsap';
   const dots = [...carousel.querySelectorAll('[data-treatment-dot]')];
   const pause = carousel.querySelector('.treatment-pause');
   const keys = ['ondas', 'magneto', 'ultrassom'];
+  const player = document.querySelector('#study-player');
+  const film = player.querySelector('video');
+  player.querySelector('button').onclick = () => player.close();
+  player.addEventListener('close', () => {film.pause();sync()});
+  player.addEventListener('keydown',e=>e.stopPropagation());
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let suppressClickUntil = 0;
   let active = 0, elapsed = 0, last = 0, frame = 0, visible = false;
@@ -19,26 +24,31 @@ import {gsap} from 'gsap';
     elapsed = 0;
     lock = performance.now() + 650;
     cards.forEach((card, i) => {
-      card.style.order = i === active ? 1 : i === (active + 2) % 3 ? 0 : 2;
+      const pos = (i-active+cards.length+1)%cards.length;
+      card.hidden = pos > 2;
+      card.style.order = pos;
       card.classList.toggle('is-featured', i === active);
       card.querySelector('button').setAttribute('aria-pressed', String(i === active));
     });
     const after = cards.map(card => card.getBoundingClientRect());
     if (animate && !reduced.matches) cards.forEach((card, i) => {
-      const a = before[i], b = after[i];
+      const b = after[i], a = before[i].width ? before[i] : b;
+      if (!b.width) return;
       gsap.fromTo(card,{x:a.left-b.left,y:a.top-b.top,scaleX:a.width/b.width,scaleY:a.height/b.height},{x:0,y:0,scaleX:1,scaleY:1,duration:.55,ease:"power3.out",clearProps:"transform"});
     });
     dots.forEach((dot, i) => {
       dot.setAttribute('aria-current', String(i === active));
       dot.style.setProperty('--progress', '0');
     });
-    const data = techs[keys[active]];
+    const data = techs[keys[active]] || {title:'Tecido adiposo e artrose do joelho',description:'Vídeo de 48 segundos sobre o preparo da gordura do próprio paciente e as pesquisas que comparam essa técnica ao PRP.'};
     carousel.querySelector('#treatment-title').textContent = data.title;
     carousel.querySelector('#treatment-description').textContent = data.description;
-    carousel.querySelector('#treatment-source').href = '/procedimentos/' + data.link + '.html';
+    const link = carousel.querySelector('#treatment-source');
+    link.href = data.link ? '/procedimentos/' + data.link + '.html' : '#pesquisa-artrose';
+    link.textContent = data.link ? 'Conheça o procedimento' : 'Conheça a pesquisa';
     if (announce) carousel.querySelector('.treatment-status').textContent = data.title;
   }
-  function canPlay() { return visible && !paused && !hovered && !focused && !document.hidden; }
+  function canPlay() { return !player.open && visible && !paused && !hovered && !focused && !document.hidden; }
   function tick(time) {
     frame = 0;
     if (!canPlay()) { last = 0; return; }
@@ -59,7 +69,9 @@ import {gsap} from 'gsap';
   pause.addEventListener('click', () => { paused = !paused; pauseLabel(); sync(); });
   dots.forEach((dot,i) => dot.addEventListener('click', () => show(i,true)));
   cards.forEach((card,i) => {
-    card.querySelector('button').addEventListener('click', () => { if(performance.now()>suppressClickUntil)show(i,true); });
+    card.querySelector('button').addEventListener('click', () => { if(performance.now()<=suppressClickUntil)return;
+      show(i,true);
+      if(card.classList.contains('study-film')){player.showModal();sync();film.play().catch(()=>{});} });
     card.addEventListener('pointerenter',event => {
       if(event.pointerType === 'mouse' && i !== active && performance.now() > lock && !focused) show(i,true);
     });
@@ -67,8 +79,8 @@ import {gsap} from 'gsap';
   carousel.addEventListener('keydown',event => {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault();
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (active+(event.key==='ArrowRight'?1:2))%3;
-    show(next,true); dots[next].focus();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? cards.length-1 : active+(event.key==='ArrowRight'?1:-1);
+    show(next,true); dots[(next+cards.length)%cards.length].focus();
   });
   carousel.addEventListener('pointerenter',event => { if(event.pointerType==='mouse'){hovered=true;sync();} });
   carousel.addEventListener('pointerleave',()=>{hovered=false;sync();});
@@ -78,7 +90,7 @@ import {gsap} from 'gsap';
   const viewport = carousel.querySelector('.treatment-viewport');
   viewport.addEventListener('pointerdown',event=>{if(event.pointerType==='touch')start={x:event.clientX,y:event.clientY};});
   viewport.addEventListener('pointerup',event=>{
-    if(start){const dx=event.clientX-start.x,dy=event.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){suppressClickUntil=performance.now()+400;show(active+(dx<0?1:2),true);}start=null;}
+    if(start){const dx=event.clientX-start.x,dy=event.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){suppressClickUntil=performance.now()+400;show(active+(dx<0?1:-1),true);}start=null;}
   });
   viewport.addEventListener('pointercancel',()=>start=null);
   document.addEventListener('visibilitychange',sync);

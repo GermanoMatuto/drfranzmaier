@@ -10,3 +10,12 @@
 .treatment-detail #treatment-title{margin:0 0 14px;color:white}
 
 
+
+.treatment-track .treatment-card[hidden]{display:none}
+.study-film img{object-position:center 12%;height:170%;top:-8%}
+.study-film button span,#study-player button{display:grid;place-items:center;border-radius:50%;color:white;background:#002035db;border:1px solid #ffffffaa;width:clamp(38px,5vw,64px);aspect-ratio:1;margin:auto;font-size:20px}
+#study-player{position:fixed;inset:0;margin:auto;padding:0;border:none;border-radius:20px;background:#002035;width:min(92vw,48dvh,510px);overflow:hidden}
+#study-player::backdrop{background:#001423db;backdrop-filter:blur(7px)}
+#study-player video{display:block;width:100%;aspect-ratio:9/16}
+#study-player button{position:absolute;right:10px;top:10px;width:42px;z-index:1;cursor:pointer;font-size:26px}
+body:has(#study-player[open]){overflow:hidden}
