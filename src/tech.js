@@ -40,7 +40,7 @@ import {gsap} from 'gsap';
       dot.setAttribute('aria-current', String(i === active));
       dot.style.setProperty('--progress', '0');
     });
-    const data = techs[keys[active]] || {title:'Plasma Rico em Plaquetas',description:'O PRP é a parte líquida do sangue do próprio paciente preparada para conter uma concentração maior de plaquetas. Após avaliação médica, pode ser aplicado na articulação do joelho para complementar o tratamento da artrose.'};
+    const data = techs[keys[active]] || {title:'PRP - Plasma Rico em Plaquetas',description:'O PRP é a parte líquida do sangue do próprio paciente preparada para conter uma concentração maior de plaquetas. Após avaliação médica, pode ser aplicado na articulação do joelho para complementar o tratamento da artrose.'};
     carousel.querySelector('#treatment-title').textContent = data.title;
     carousel.querySelector('#treatment-description').textContent = data.description;
     const link = carousel.querySelector('#treatment-source');
