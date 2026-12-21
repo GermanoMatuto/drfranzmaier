@@ -13,6 +13,10 @@
 
 .treatment-track .treatment-card[hidden]{display:none}
 .study-film img{object-position:center 12%;height:170%;top:-8%}
+.study-film video{display:none}
+.study-film.is-featured video{display:block;width:100%;height:100%;object-fit:contain;background:#001b2b}
+.study-film.is-featured img{display:none}
+.study-film.is-featured .treatment-select span{position:absolute;right:8px;bottom:10px;width:clamp(32px,3.5vw,46px);font-size:15px}
 .study-film button span,#study-player button{display:grid;place-items:center;border-radius:50%;color:white;background:#002035db;border:1px solid #ffffffaa;width:clamp(38px,5vw,64px);aspect-ratio:1;margin:auto;font-size:20px}
 #study-player{position:fixed;inset:0;margin:auto;padding:0;border:none;border-radius:20px;background:#002035;width:min(92vw,48dvh,510px);overflow:hidden}
 #study-player::backdrop{background:#001423db;backdrop-filter:blur(7px)}

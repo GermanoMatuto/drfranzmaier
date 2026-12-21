@@ -8,6 +8,22 @@ import {gsap} from 'gsap';
   const keys = ['ondas', 'magneto', 'ultrassom'];
   const player = document.querySelector('#study-player');
   const film = player.querySelector('video');
+  const videoCard = carousel.querySelector('.study-film');
+  const preview = film.cloneNode(false);
+  preview.defaultMuted = preview.muted = true;
+  preview.controls = false;
+  preview.loop = true;
+  preview.setAttribute('aria-hidden', 'true');
+  videoCard.prepend(preview);
+  function syncPreview() {
+    const selected = cards[active] === videoCard;
+    if (!selected || paused || !visible || document.hidden || player.open) {
+      preview.pause();
+      if (!selected && preview.currentTime) preview.currentTime = 0;
+    } else if (preview.paused) {
+      preview.play().catch(() => {}); // Manual playback remains available.
+    }
+  }
   player.querySelector('button').onclick = () => player.close();
   player.addEventListener('close', () => {film.pause();sync()});
   player.addEventListener('keydown',e=>e.stopPropagation());
@@ -48,6 +64,7 @@ import {gsap} from 'gsap';
     if (data.link) link.href = '/procedimentos/' + data.link + '.html';
     else link.removeAttribute('href');
     if (announce) carousel.querySelector('.treatment-status').textContent = data.title;
+    syncPreview();
   }
   function canPlay() { return !player.open && visible && !paused && !hovered && !focused && !document.hidden; }
   function tick(time) {
@@ -60,6 +77,7 @@ import {gsap} from 'gsap';
     frame = requestAnimationFrame(tick);
   }
   function sync() {
+    syncPreview();
     if (!canPlay()) { cancelAnimationFrame(frame); frame = 0; last = 0; }
     else if (!frame) frame = requestAnimationFrame(tick);
   }
@@ -95,7 +113,7 @@ import {gsap} from 'gsap';
   });
   viewport.addEventListener('pointercancel',()=>start=null);
   document.addEventListener('visibilitychange',sync);
-  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.25}).observe(carousel);
+  new IntersectionObserver(entries=>{visible=entries[0].intersectionRatio >= .25;sync();},{threshold:.25}).observe(viewport);
   reduced.addEventListener('change',()=>{if(reduced.matches){paused=true;cards.forEach(card=>gsap.set(card,{clearProps:"transform",overwrite:true}));}pauseLabel();sync();});
   show(0,false,false); pauseLabel();
 })();
