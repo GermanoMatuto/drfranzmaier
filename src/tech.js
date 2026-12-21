@@ -40,12 +40,13 @@ import {gsap} from 'gsap';
       dot.setAttribute('aria-current', String(i === active));
       dot.style.setProperty('--progress', '0');
     });
-    const data = techs[keys[active]] || {title:'Plasma Rico em Plaquetas',description:'O PRP é a parte líquida do sangue do próprio paciente preparada para conter uma concentração maior de plaquetas. Após avaliação médica, pode ser aplicado na articulação do joelho para complementar o tratamento da artrose. O vídeo mostra outra técnica, com tecido adiposo.'};
+    const data = techs[keys[active]] || {title:'Plasma Rico em Plaquetas',description:'O PRP é a parte líquida do sangue do próprio paciente preparada para conter uma concentração maior de plaquetas. Após avaliação médica, pode ser aplicado na articulação do joelho para complementar o tratamento da artrose.'};
     carousel.querySelector('#treatment-title').textContent = data.title;
     carousel.querySelector('#treatment-description').textContent = data.description;
     const link = carousel.querySelector('#treatment-source');
-    link.href = data.link ? '/procedimentos/' + data.link + '.html' : '#pesquisa-artrose';
-    link.textContent = data.link ? 'Conheça o procedimento' : 'Conheça a pesquisa';
+    link.style.display = data.link ? '' : 'none';
+    if (data.link) link.href = '/procedimentos/' + data.link + '.html';
+    else link.removeAttribute('href');
     if (announce) carousel.querySelector('.treatment-status').textContent = data.title;
   }
   function canPlay() { return !player.open && visible && !paused && !hovered && !focused && !document.hidden; }
