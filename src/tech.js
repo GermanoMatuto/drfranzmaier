@@ -40,7 +40,7 @@ import {gsap} from 'gsap';
       dot.setAttribute('aria-current', String(i === active));
       dot.style.setProperty('--progress', '0');
     });
-    const data = techs[keys[active]] || {title:'Tecido adiposo e artrose do joelho',description:'Vídeo de 48 segundos sobre o preparo da gordura do próprio paciente e as pesquisas que comparam essa técnica ao PRP.'};
+    const data = techs[keys[active]] || {title:'O que é o PRP e onde é aplicado?',description:'O plasma rico em plaquetas (PRP) é obtido ao concentrar as plaquetas do sangue do próprio paciente. Após avaliação médica, pode ser aplicado na articulação do joelho para complementar o tratamento da artrose. O vídeo mostra outra técnica, com tecido adiposo.'};
     carousel.querySelector('#treatment-title').textContent = data.title;
     carousel.querySelector('#treatment-description').textContent = data.description;
     const link = carousel.querySelector('#treatment-source');
