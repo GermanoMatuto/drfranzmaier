@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "agendesuaconsultacomdrfranz.vercel.app" }],
+      "destination": "https://api.whatsapp.com/send/?phone=5535997542383&text&type=phone_number&app_absent=0",
+      "statusCode": 307
+    },
+    {
       "source": "/metform-form/new-form-1677455627/",
       "destination": "/",
       "statusCode": 301
